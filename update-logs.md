@@ -1,5 +1,15 @@
 ### 版本更新日志
 
+##### Version 3.3.5[进行中]
+* 【更新】测试：完善单元测试代码，添加强大的Smocks组件用于模拟静态方法与静态属性
+* 【更新】测试：将测试项目的测试引擎由VSTester改为经xunit
+
+##### Version 3.3.4
+* 【新增】对象映射：OSharp.Core添加对象映射的支持，添加新项目OSharp.AutoMapper基于AutoMapper提供对象映射功能的实现
+* 【更新】对象映射：整理DTO命名，使之符合EntityInputDto格式，解除其他项目对AutoMapper的依赖
+* 【更新】初始化：整理接口与实现类代码，尽量使用依赖注入来进行对象初始化
+* 【修复】文档：修改OSharpConfig配置类的注释错误[更新者：yhhno]
+
 ##### Version 3.3.3
 * 【新增】文档：更新readme.md文件内容，添加快速启动说明
 * 【新增】初始化：添加初始化流程图
@@ -12,15 +22,15 @@
 * 【更新】初始化：参考MVC6“一切皆服务”的思想，改造框架架构，先收集各个模块的所有服务信息，再进行IoC的统一初始化，运行时需要的服务都通过IoC获取
 
 ##### Version 3.3.1
-* 【更新】初始化：移除OSharpContext中的ServiceProvider属性，所有IServiceProvider对象使用注入提供
+* 【更新】依赖注入：移除OSharpContext中的ServiceProvider属性，所有IServiceProvider对象使用注入提供
 * 【修复】初始化：修复MVC功能初始化入口被注释无法正常运行的问题
 
 ##### Version 3.3.0
-* 【新增】初始化：参考Microsoft.Framework.DependencyInjection重写IoC底层部分，引入类型映射注册功能的支持
-* 【新增】初始化：完善依赖注入的基础功能，并实现基于Autofac的各平台依赖注入功能初始化实现
-* 【更新】初始化：彻底隔离Mvc/WebApi/SignalR/LocalApp平台的初始化代码及运行环境
-* 【更新】初始化：重命名各平台IocResolver类型及文件
-* 【更新】初始化：重命名局部类型的依赖注入接口及生命周期枚举
+* 【新增】依赖注入：参考Microsoft.Framework.DependencyInjection重写IoC底层部分，引入类型映射注册功能的支持
+* 【新增】依赖注入：完善依赖注入的基础功能，并实现基于Autofac的各平台依赖注入功能初始化实现
+* 【更新】依赖注入：彻底隔离Mvc/WebApi/SignalR/LocalApp平台的初始化代码及运行环境
+* 【更新】依赖注入：重命名各平台IocResolver类型及文件
+* 【更新】依赖注入：重命名局部类型的依赖注入接口及生命周期枚举
 
 ##### Version 3.2.2
 * 【新增】Local：增加对框架对本地程序类型（Winform，WPF，Console等）的支持

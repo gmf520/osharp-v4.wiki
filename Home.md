@@ -1,1 +1,2 @@
-Welcome to the osharp wiki!
+* 快速开始
+    * [[MVC 快速开始]]

@@ -28,7 +28,6 @@ initializer.Initialize(new WebApiAutofacIocBuilder(services));
 IServicesBuilder builder = new ServicesBuilder();
 IServiceCollection services = builder.Build();
 services.AddDataServices();
-
 app.UseOsharpWebApi(new WebApiAutofacIocBuilder(services));
 ```
 - 运行项目，即可完成初始化，将会自动生成相应的数据库，并初始化好需要的数据

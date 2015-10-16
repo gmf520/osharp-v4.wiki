@@ -1,0 +1,25 @@
+## 快速启动 - MVC平台 ##
+ - 打开Nuget程序包控制台或在资源管理器右键“管理Nuget程序包”
+ - 向工程添加OSharp.Web.Mvc、OSharp.Autofac.Mvc(或其他IoC实现)
+ - 在Web.Config文件中添加`name="default"`的数据库连接串
+```
+<connectionStrings>
+    <add name="default" connectionString="Data Source=.; Integrated Security=True; Initial Catalog=OSharp.Default; Pooling=True; MultipleActiveResultSets=True;" providerName="System.Data.SqlClient" />
+</connectionStrings>
+```
+ - 在Global的Application_Start方法中添加初始化代码
+```
+IServicesBuilder builder = new ServicesBuilder();
+IServiceCollection services = builder.Build();
+services.AddDataServices();
+IFrameworkInitializer initializer = new FrameworkInitializer();
+initializer.Initialize(new MvcAutofacIocBuilder(services));
+```
+ - 添加EntityInfo与Function实体类的实体映射配置
+```
+public class EntityInfoConfiguration : EntityConfigurationBase<EntityInfo, Guid>
+{ }
+public class FunctionConfiguration : EntityConfigurationBase<Function, Guid>
+{ }
+```
+ - 运行项目，即可完成初始化，将会自动生成相应的数据库，并初始化好需要的数据

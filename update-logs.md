@@ -1,6 +1,23 @@
 ## osharp版本更新日志
 
-#### Version 3.3.5 [进行中]
+### Version 3.4.0
+* 【新增】权限模块增加依赖注入注册接口IScopeDependency，实现相应Store类型的自动注册
+* 【更新】重命名部分工程，相应的命名空间也有所变化，具体如下：
+    * OSharp.Core.Data.Entity -> OSharp.Data.Entity
+    * OSharp.Core.Data.Entity.MySql -> OSharp.Data.Entity.MySql
+    * OSharp.Core.Permissions -> OSharp.Permissions
+* 【注意】nuget中的OSharp.Core.Data.Entity、OSharp.Core.Data.Entity.MySql、OSharp.Core.Permissions重新以新类库名称发布，旧版本截止到3.3.7不再更新，请重新引用相应的3.4.0+新版本
+
+### Version 3.3.7
+* 【新增】新增实体锁定ILockable，有效期IExpirable接口，并添加相应的数据筛选扩展方法来筛选实现了接口的数据
+* 【新增】权限模块RoleStoreBase基类实现IQueryableRoleStore接口，返回IQueryable<Role>的查询数据集
+* 【更新】取消权限组件UserManager对“用户-角色”指派映射信息的相关功能的支持，相应的功能抽象到IUserRoleMapStore进行支持
+### Version 3.3.6
+* 【新增】补充权限模块的部分实体的InputDto基类，Repository增加对InputDto的异步操作的支持
+* 【更新】各类库引用第三方组件的.zh-Hansz程序包
+* 【更新】移除OSharp.Core.Permissions对OSharp.Core.Data.Entity的依赖
+
+#### Version 3.3.5
 * 【更新】测试：完善单元测试代码，添加强大的Smocks组件用于模拟静态方法与静态属性
 * 【更新】测试：将测试项目的测试引擎由VSTester改为经xunit
 

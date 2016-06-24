@@ -15,7 +15,7 @@ public class FunctionConfiguration : EntityConfigurationBase<Function, Guid>
 { }
 ```
 - 在主程序的主方法中添加初始化代码，以控制台程序为例
-```
+``` C#
 internal class Program : ISingletonDependency
     {
         private static Program _program;

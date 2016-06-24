@@ -4,7 +4,7 @@
     * [[MVC 快速开始|Quickstart-mvc]]
     * [[WebApi 快速开始|Quickstart-webapi]]
     * [[SignalR 快速开始|Quickstart-signalr]]
-    * 本地程序 快速开始
+    * [[本地程序 快速开始|Quickstart Local]]
 * 约定胜于配置
     * 实体类、DTO及对象映射
     * 实体类加载与上下文构建

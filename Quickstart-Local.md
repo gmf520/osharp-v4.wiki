@@ -17,51 +17,51 @@ public class FunctionConfiguration : EntityConfigurationBase<Function, Guid>
 - 在主程序的主方法中添加初始化代码，以控制台程序为例
 ``` C#
 internal class Program : ISingletonDependency
+{
+    private static Program _program;
+
+    public IIocResolver IocResolver { get; set; }
+
+    public IIdentityContract IdentityContract { get; set; }
+
+    private static void Main(string[] args)
     {
-        private static Program _program;
-
-        public IIocResolver IocResolver { get; set; }
-
-        public IIdentityContract IdentityContract { get; set; }
-
-        private static void Main(string[] args)
+        try
         {
-            try
-            {
-                Console.WriteLine("正在初始化，请稍候……");
-                Stopwatch watch = Stopwatch.StartNew();
+            Console.WriteLine("正在初始化，请稍候……");
+            Stopwatch watch = Stopwatch.StartNew();
 
-                IServicesBuilder builder = new ServicesBuilder(new ServiceBuildOptions());
-                IServiceCollection services = builder.Build();
-                services.AddLog4NetServices();
-                services.AddDataServices();
-                services.AddAutoMapperServices();
-                IIocBuilder iocBuilder = new LocalAutofacIocBuilder(services);
-                IFrameworkInitializer initializer = new FrameworkInitializer();
-                initializer.Initialize(iocBuilder);
+            IServicesBuilder builder = new ServicesBuilder(new ServiceBuildOptions());
+            IServiceCollection services = builder.Build();
+            services.AddLog4NetServices();
+            services.AddDataServices();
+            services.AddAutoMapperServices();
+            IIocBuilder iocBuilder = new LocalAutofacIocBuilder(services);
+            IFrameworkInitializer initializer = new FrameworkInitializer();
+            initializer.Initialize(iocBuilder);
 
-                _program = iocBuilder.ServiceProvider.GetService<Program>();
-                watch.Stop();
-                Console.WriteLine("程序初始化完毕并启动成功，耗时：{0}", watch.Elapsed);
-            }
-            catch (ReflectionTypeLoadException e)
-            {
-                Console.WriteLine(e);
-                Console.WriteLine("LoaderExceptions:");
-                Exception[] exs = e.LoaderExceptions;
-                foreach (Exception ex in exs)
-                {
-                    Console.WriteLine(ex);
-                }
-                return;
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-                Console.ReadLine();
-                return;
-            }
+            _program = iocBuilder.ServiceProvider.GetService<Program>();
+            watch.Stop();
+            Console.WriteLine("程序初始化完毕并启动成功，耗时：{0}", watch.Elapsed);
         }
+        catch (ReflectionTypeLoadException e)
+        {
+            Console.WriteLine(e);
+            Console.WriteLine("LoaderExceptions:");
+            Exception[] exs = e.LoaderExceptions;
+            foreach (Exception ex in exs)
+            {
+                Console.WriteLine(ex);
+            }
+            return;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            Console.ReadLine();
+            return;
+        }
+    }
 }
 ```
 
